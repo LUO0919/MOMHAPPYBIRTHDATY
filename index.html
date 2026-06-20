@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>妈妈，生日快乐</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+    <main class="page">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="kicker">陈秀娟❤️罗森予</p>
+          <h1>妈妈，生日快乐</h1>
+          <p class="intro">
+            祝妈妈生日快乐，每一天都有好吃的食物、好看的电视、舒服的日子。
+            点击礼物盒猜猜我送了啥嘿嘿。
+            点击生日快乐歌还有饮品数码合成器版背景乐。
+          </p>
+          <div class="hero-actions">
+            <button class="primary-btn" id="openGift" type="button">打开礼物</button>
+            <button class="ghost-btn" id="toggleMusic" type="button" aria-pressed="false">生日快乐歌</button>
+          </div>
+        </div>
+
+        <button class="gift-box" id="giftBox" type="button" aria-label="打开生日礼物">
+          <span class="gift-lid"></span>
+          <span class="gift-body"></span>
+          <span class="gift-ribbon"></span>
+          <span class="gift-tag">VIP</span>
+        </button>
+      </section>
+
+      <section class="reveal-panel" id="giftPanel" aria-label="腾讯视频 VIP 年卡礼物">
+        <div class="section-title">
+          <p>礼物已送达</p>
+          <h2>腾讯视频 SVIP 年卡</h2>
+        </div>
+
+        <div class="vip-stage">
+          <figure class="vip-card">
+            <img id="vipImage" src="./a069298ff4519db0bab11fd09746deaf.jpg" alt="腾讯视频 SVIP 年卡兑换页" />
+            <figcaption id="vipCaption">腾讯视频 SVIP，请一定一定 7.1 之前兑换完，否则就兑换不了了。</figcaption>
+          </figure>
+        </div>
+
+        <div class="quick-actions">
+          <button type="button" id="printPage">打印/保存</button>
+          <button type="button" id="blessAgain">再放一次彩带</button>
+        </div>
+      </section>
+
+      <section class="note-band" aria-label="生日祝福">
+        <article class="letter">
+          <p class="letter-date">今天，给最爱的妈妈</p>
+          <h2>你就说我这个礼物实用不？</h2>
+          <p>
+            祝妈妈生日快乐。我左思右想感觉其他东西送完几天就转瞬即逝了，
+            蛋糕吃了就没了，花开了又死了，吃的喝的远程购买买不到最爱吃的，
+            感觉还是精神层面的补给比较重要。
+          </p>
+          <p>
+            所以这次，我想把一整年的影视会员送给你：想看电影就看电影，
+            想追剧就追剧，完全是太实用。
+          </p>
+          <p>
+            希望你打开腾讯视频的时候，会想起我手搓的这个网页。
+            下面的观影清单可以写下来储存，下面的观影雷达我的代码是链接了每周为单位自动更新推荐，
+            希望不要出 bug。
+          </p>
+        </article>
+
+        <aside class="wish-card">
+          <p>今日心愿</p>
+          <button type="button" class="wish active">看一部喜欢的电影</button>
+          <button type="button" class="wish">泡一杯热茶</button>
+          <button type="button" class="wish">什么都不用操心</button>
+        </aside>
+      </section>
+
+      <section class="watch-planner" aria-label="妈妈的观影小计划">
+        <div class="section-title">
+          <p>小小仪式感</p>
+          <h2>妈妈的观影清单</h2>
+        </div>
+
+        <div class="planner-grid">
+          <label class="add-movie">
+            <span>添加想看的剧或电影</span>
+            <input id="movieInput" type="text" maxlength="24" placeholder="比如：今晚想看的那部" />
+          </label>
+          <button class="primary-btn compact" id="addMovie" type="button">加入清单</button>
+        </div>
+
+        <ul class="movie-list" id="movieList"></ul>
+
+        <div class="hot-panel" aria-label="本周热播片单">
+          <div class="hot-header">
+            <div>
+              <p>每周热播雷达</p>
+              <h3>最近大家都在看</h3>
+            </div>
+            <span id="hotUpdated">更新中</span>
+          </div>
+
+          <div class="hot-tabs" role="tablist" aria-label="热播分类">
+            <button class="hot-tab active" type="button" data-hot-type="tv">电视剧</button>
+            <button class="hot-tab" type="button" data-hot-type="movie">电影</button>
+          </div>
+
+          <div class="hot-grid" id="hotGrid"></div>
+          <p class="hot-note" id="hotNote">网页会按自然周重新检查热播数据。</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="detail-modal" id="detailModal" aria-hidden="true">
+      <div class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <button class="detail-close" id="detailClose" type="button" aria-label="关闭详情">×</button>
+        <p id="detailTag"></p>
+        <h2 id="detailTitle"></h2>
+        <p class="detail-meta" id="detailMeta"></p>
+        <p class="detail-text" id="detailText"></p>
+        <button class="primary-btn compact" id="detailAdd" type="button">加入观影清单</button>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
